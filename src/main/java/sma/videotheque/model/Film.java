@@ -2,10 +2,7 @@ package sma.videotheque.model;
 
 import jakarta.persistence.*;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 
 import java.util.Date;
@@ -25,6 +22,8 @@ public class Film {
     private String description;
     private int year;
     private int duration;
+
+    @PastOrPresent(message = "release date must be past")
     private Date releaseDate;
 
     @ManyToOne
