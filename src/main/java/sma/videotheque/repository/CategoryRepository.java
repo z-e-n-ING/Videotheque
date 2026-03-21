@@ -5,7 +5,8 @@ import sma.videotheque.model.Actor;
 import sma.videotheque.model.Category;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface CategoryRepository extends JpaRepository<Category, Integer> {
-    List<Category> findByNameIgnoreCaseContaining(String name);
+    Optional<Category> findByNameIgnoreCaseContaining(String name);
 }
