@@ -6,10 +6,11 @@ import sma.videotheque.model.Actor;
 import sma.videotheque.model.Film;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface ActorRepository extends JpaRepository<Actor, Integer> {
 
-    List<Actor> findByNameIgnoreCaseContaining(String name);
+    Optional<List<Actor>> findByNameIgnoreCaseContaining(String name);
 
-    List<Actor> findByFilmsId(int  filmsId);
+    Optional<Actor> findByFilmsId(int  filmsId);
 }

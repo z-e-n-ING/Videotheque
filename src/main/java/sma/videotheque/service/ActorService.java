@@ -9,12 +9,12 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ActorService {
-    List<Actor> findActorByName(String name);
+    Optional<List<Actor>> findActorByName(String name);
 
     Optional<Actor> findActorById(int id);
 
-    List<Actor> findAll(String search);
-    List<Actor> findByFilm(Film film);
+    List<Actor> findAll();
+
 
     Actor insertActor(Actor actor);
     Actor updateActor(int id,Actor actor);

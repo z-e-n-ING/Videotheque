@@ -21,8 +21,13 @@ public class FilmServiceImpl implements FilmService {
     }
 
     @Override
-    public List<Film> findByTitle(String title) {
+    public Optional<List<Film>> findByTitle(String title) {
         return repository.findByTitleIgnoreCaseContaining(title);
+    }
+
+    @Override
+    public List<Film> findAll() {
+        return repository.findAll();
     }
 
     @Override
@@ -41,7 +46,7 @@ public class FilmServiceImpl implements FilmService {
     }
 
     @Override
-    public Film deleteActor(int id) {
+    public Film deleteFilm(int id) {
         return null;
     }
 }

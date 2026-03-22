@@ -8,9 +8,10 @@ import java.util.Optional;
 
 public interface CategoryService {
     Optional<Category> findById(int id);
-    Optional<Category> findByName(String name);
+    Optional<List<Category>>findByName(String name);
+    List<Category> findAll();
 
-    Category insertActor(Category category);
-    Category updateActor(int id,Category category);
-    Category deleteActor(int id);
+    Category insertCategory(Category category);
+    Category updateCategory(int id,Category category);
+    Category deleteCategory(int id);
 }

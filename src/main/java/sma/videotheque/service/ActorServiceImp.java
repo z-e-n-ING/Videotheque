@@ -21,17 +21,11 @@ public class ActorServiceImp implements ActorService{
     }
 
     @Override
-    public List<Actor> findAll(String search) {
-        if (! "".equals(search))
-            return repository.findByNameIgnoreCaseContaining(search);
-        else
+    public List<Actor> findAll() {
             return repository.findAll();
     }
 
-    @Override
-    public List<Actor> findByFilm(Film film) {
-        return List.of();
-    }
+
 
     @Override
     public Actor insertActor(Actor actor) {
@@ -56,7 +50,7 @@ public class ActorServiceImp implements ActorService{
         return null;
     }
     @Override
-    public List<Actor> findActorByName(String name) {
+    public Optional<List<Actor>> findActorByName(String name) {
         return repository.findByNameIgnoreCaseContaining(name);
     }
 

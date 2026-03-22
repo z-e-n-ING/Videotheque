@@ -10,12 +10,12 @@ import java.util.Optional;
 public interface FilmService {
     Optional<Film> findById(int id);
 
-    List<Film> findByTitle(String Title);
+    Optional<List<Film>>findByTitle(String title);
 
-
+    List<Film> findAll();
     Film insertFilm(Film film);
 
     Film updateFilm(int id, Film film);
 
-    Film deleteActor(int id);
+    Film deleteFilm(int id);
 }

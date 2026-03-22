@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import sma.videotheque.model.Category;
 import sma.videotheque.repository.CategoryRepository;
 
+import java.util.List;
 import java.util.Optional;
 
 
@@ -20,17 +21,22 @@ public class CategoryServiceImpl implements CategoryService{
         return repository.findById(id);
     }
     @Override
-    public Optional<Category> findByName(String name) {
+    public Optional<List<Category>> findByName(String name) {
         return repository.findByNameIgnoreCaseContaining(name);
     }
 
     @Override
-    public Category insertActor(Category category) {
+    public List<Category> findAll() {
+            return repository.findAll();
+    }
+
+    @Override
+    public Category insertCategory(Category category) {
         return repository.save(category);
     }
 
     @Override
-    public Category updateActor(int id, Category category) {
+    public Category updateCategory(int id, Category category) {
         Optional<Category> oldCategory = repository.findById(id);
         if(oldCategory.isPresent()){
             return repository.save(category);
@@ -40,7 +46,7 @@ public class CategoryServiceImpl implements CategoryService{
 
 
     @Override
-    public Category deleteActor(int id) {
+    public Category deleteCategory(int id) {
         return null;
     }
 

@@ -22,13 +22,15 @@ public class ActorController {
 
     @GetMapping("/actors")
     ResponseEntity<List<Actor>> getActorsById(@RequestParam(value = "search", defaultValue = "") String search) {
-        List<Actor> actors;
-        try {
-            actors = service.findAll(search);
-        } catch (Exception e) {
-            return ResponseEntity.notFound().build();
+        Optional<List<Actor>> actors ;
+        if(search.equals("")){
+            actors =  Optional.of( service.findAll());
         }
-        return ResponseEntity.ok().body(actors);
+        else{
+            actors = service.findActorByName(search);
+        }
+        if(actors.isPresent()){return ResponseEntity.ok().body(actors.get());}
+        return ResponseEntity.notFound().build();
 
     }
 
