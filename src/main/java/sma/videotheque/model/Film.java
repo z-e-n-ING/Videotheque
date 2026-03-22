@@ -17,9 +17,10 @@ public class Film {
     private Long id;
 
     @NotBlank(message = "Title cannot be Blank")
-    private String titre;
+    private String title;
 
     private String description;
+    @Column(name="release_year")
     private int year;
     private int duration;
 
@@ -55,14 +56,18 @@ public class Film {
     public void setActors(List<Actor> actors) {
         this.actors = actors;
     }
-
-    @ManyToMany(mappedBy = "films")
+    @ManyToMany()
+    @JoinTable(
+            name = "film_actor",
+            joinColumns = @JoinColumn(name = "film_id"),
+            inverseJoinColumns = @JoinColumn(name = "actor_id")
+    )
     @NotEmpty
     @Size(min = 1, message = "A film must have at least one artist ")
     private List<@NotNull Actor> actors;
 
     public String getTitre() {
-        return titre;
+        return title;
     }
 
     public String getDescription() {
@@ -81,8 +86,8 @@ public class Film {
         return releaseDate;
     }
 
-    public void setTitre(String titre) {
-        this.titre = titre;
+    public void setTitre(String title) {
+        this.title = title;
     }
 
     public void setDescription(String description) {
