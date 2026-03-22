@@ -13,7 +13,7 @@ public interface ActorService {
 
     Optional<Actor> findActorById(int id);
 
-    List<Actor> findAll();
+    List<Actor> findAll();//search shall be handeled by the controller
 
 
     Actor insertActor(Actor actor);

@@ -3,7 +3,7 @@ package sma.videotheque.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import sma.videotheque.model.Actor;
-import sma.videotheque.model.Film;
+
 import sma.videotheque.repository.ActorRepository;
 
 import java.util.List;

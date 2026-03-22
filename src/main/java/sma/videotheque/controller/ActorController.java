@@ -21,22 +21,24 @@ public class ActorController {
     ActorService service;
 
     @GetMapping("/actors")
+        //calling the right service methode based on the value of 'search'
     ResponseEntity<List<Actor>> getActorsById(@RequestParam(value = "search", defaultValue = "") String search) {
-        Optional<List<Actor>> actors ;
-        if(search.equals("")){
-            actors =  Optional.of( service.findAll());
-        }
-        else{
+        Optional<List<Actor>> actors;
+        if (search.equals("")) {
+            actors = Optional.of(service.findAll()); //convert List<Actor> into Optional<List<Actor>>
+        } else {
             actors = service.findActorByName(search);
         }
-        if(actors.isPresent()){return ResponseEntity.ok().body(actors.get());}
+        if (actors.isPresent()) { // for good practice , a list is always present
+            return ResponseEntity.ok().body(actors.get());
+        }
         return ResponseEntity.notFound().build();
 
     }
 
     @GetMapping("/actors/{id}")
     ResponseEntity<Actor> getActorById(@PathVariable(value = "id") int id) {
-        Optional<Actor> actor = service.findActorById(id);
+        Optional<Actor> actor = service.findActorById(id);//check if the actor exists before updating it
         if (actor.isPresent()) {
             return ResponseEntity.ok().body(actor.get());
         }

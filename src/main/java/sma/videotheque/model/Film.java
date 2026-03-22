@@ -20,7 +20,7 @@ public class Film {
     private String title;
 
     private String description;
-    @Column(name="release_year")
+    @Column(name="release_year") //year is an SQL keyword
     private int year;
     private int duration;
 
@@ -58,6 +58,7 @@ public class Film {
     }
     @ManyToMany()
     @JoinTable(
+            //add foreign  key and private key pair ( must be unique )
             name = "film_actor",
             joinColumns = @JoinColumn(name = "film_id"),
             inverseJoinColumns = @JoinColumn(name = "actor_id")

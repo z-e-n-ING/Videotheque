@@ -3,6 +3,7 @@ package sma.videotheque.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import sma.videotheque.model.Actor;
 import sma.videotheque.model.Film;
 
 import sma.videotheque.service.FilmService;
@@ -39,6 +40,16 @@ public class FilmController {
         return ResponseEntity.notFound().build();
     }
 
+    @GetMapping("/films/{id}/actors") // find all acotrs of a film
+    ResponseEntity<List<Actor>> getActorsByFilmId(@PathVariable(value = "id") int id) {
+        Optional<Film> film = service.findById(id);
+        if (film.isPresent()) {
+            return ResponseEntity.ok().body(film.get().getActors());
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+
     @PutMapping("/films/{id}")
     ResponseEntity<Film> updateFilm(@PathVariable(value = "id") int id, @RequestBody Film category) {
         Optional<Film> oldCategories = service.findById(id);
@@ -47,6 +58,7 @@ public class FilmController {
         }
         return ResponseEntity.notFound().build();
     }
+
 
     @PostMapping("/films")
     ResponseEntity<Film> addFilm(@RequestBody Film category) {

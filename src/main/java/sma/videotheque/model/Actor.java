@@ -13,7 +13,7 @@ public class Actor {
 
     private String name,bio;
 
-    @ManyToMany(mappedBy = "actors")
+    @ManyToMany(mappedBy = "actors")//Film is the Master of the MTM
     private List<Film> films;
 
 }
