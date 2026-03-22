@@ -1,0 +1,542 @@
+{
+  "snapshot": {
+    "created": "2026-03-22T17:08:41.791",
+    "database": {
+      "productVersion": "2025.2.5",
+      "shortName": "intellijPsiClass",
+      "majorVersion": "0",
+      "minorVersion": "0",
+      "user": "zinedin",
+      "productName": "IDEA Data Grid Snapshot",
+      "url": "jpab?generationContext=93cf0a84-04d9-4d83-b98e-2006b6f8ecf0"
+    },
+    "metadata": {
+      "generationContext": {
+        "dbmsType": "h2"
+      }
+    },
+    "objects": {
+      "liquibase.structure.core.Catalog": [
+        {
+          "catalog": {
+            "default": true,
+            "name": "JPA_BUDDY",
+            "snapshotId": "42b9100"
+          }
+        }
+      ]
+      ,
+      "liquibase.structure.core.Column": [
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "actor_id",
+            "nullable": false,
+            "relation": "liquibase.structure.core.Table#42b9129",
+            "snapshotId": "42b9130",
+            "type": {
+              "typeName": "BIGINT"
+            }
+          }
+        },
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "bio",
+            "nullable": true,
+            "relation": "liquibase.structure.core.Table#42b9123",
+            "snapshotId": "42b9127",
+            "type": {
+              "columnSize": "255!{java.lang.Integer}",
+              "typeName": "VARCHAR"
+            }
+          }
+        },
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "category_id",
+            "nullable": false,
+            "relation": "liquibase.structure.core.Table#42b9102",
+            "snapshotId": "42b9103",
+            "type": {
+              "typeName": "BIGINT"
+            }
+          }
+        },
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "category_id",
+            "nullable": false,
+            "relation": "liquibase.structure.core.Table#42b9113",
+            "snapshotId": "42b9120",
+            "type": {
+              "typeName": "BIGINT"
+            }
+          }
+        },
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "description",
+            "nullable": true,
+            "relation": "liquibase.structure.core.Table#42b9113",
+            "snapshotId": "42b9116",
+            "type": {
+              "columnSize": "255!{java.lang.Integer}",
+              "typeName": "VARCHAR"
+            }
+          }
+        },
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "duration",
+            "nullable": false,
+            "relation": "liquibase.structure.core.Table#42b9113",
+            "snapshotId": "42b9118",
+            "type": {
+              "typeName": "INT"
+            }
+          }
+        },
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "film_id",
+            "nullable": false,
+            "relation": "liquibase.structure.core.Table#42b9129",
+            "snapshotId": "42b9131",
+            "type": {
+              "typeName": "BIGINT"
+            }
+          }
+        },
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "films_id",
+            "nullable": false,
+            "relation": "liquibase.structure.core.Table#42b9102",
+            "snapshotId": "42b9104",
+            "type": {
+              "typeName": "BIGINT"
+            }
+          }
+        },
+        {
+          "column": {
+            "autoIncrementInformation": {
+              "incrementBy": "1!{java.math.BigInteger}",
+              "startWith": "1!{java.math.BigInteger}"
+            },
+            "certainDataType": false,
+            "name": "id",
+            "nullable": false,
+            "relation": "liquibase.structure.core.Table#42b9123",
+            "snapshotId": "42b9125",
+            "type": {
+              "typeName": "BIGINT"
+            }
+          }
+        },
+        {
+          "column": {
+            "autoIncrementInformation": {
+              "incrementBy": "1!{java.math.BigInteger}",
+              "startWith": "1!{java.math.BigInteger}"
+            },
+            "certainDataType": false,
+            "name": "id",
+            "nullable": false,
+            "relation": "liquibase.structure.core.Table#42b9107",
+            "snapshotId": "42b9106",
+            "type": {
+              "typeName": "BIGINT"
+            }
+          }
+        },
+        {
+          "column": {
+            "autoIncrementInformation": {
+              "incrementBy": "1!{java.math.BigInteger}",
+              "startWith": "1!{java.math.BigInteger}"
+            },
+            "certainDataType": false,
+            "name": "id",
+            "nullable": false,
+            "relation": "liquibase.structure.core.Table#42b9113",
+            "snapshotId": "42b9112",
+            "type": {
+              "typeName": "BIGINT"
+            }
+          }
+        },
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "name",
+            "nullable": true,
+            "relation": "liquibase.structure.core.Table#42b9123",
+            "snapshotId": "42b9126",
+            "type": {
+              "columnSize": "255!{java.lang.Integer}",
+              "typeName": "VARCHAR"
+            }
+          }
+        },
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "name",
+            "nullable": true,
+            "relation": "liquibase.structure.core.Table#42b9107",
+            "snapshotId": "42b9109",
+            "type": {
+              "columnSize": "255!{java.lang.Integer}",
+              "typeName": "VARCHAR"
+            }
+          }
+        },
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "release_date",
+            "nullable": true,
+            "relation": "liquibase.structure.core.Table#42b9113",
+            "snapshotId": "42b9119",
+            "type": {
+              "typeName": "DATETIME"
+            }
+          }
+        },
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "release_year",
+            "nullable": true,
+            "relation": "liquibase.structure.core.Table#42b9113",
+            "snapshotId": "42b9117",
+            "type": {
+              "typeName": "INT"
+            }
+          }
+        },
+        {
+          "column": {
+            "certainDataType": false,
+            "name": "title",
+            "nullable": true,
+            "relation": "liquibase.structure.core.Table#42b9113",
+            "snapshotId": "42b9115",
+            "type": {
+              "columnSize": "255!{java.lang.Integer}",
+              "typeName": "VARCHAR"
+            }
+          }
+        }
+      ]
+      ,
+      "liquibase.structure.core.ForeignKey": [
+        {
+          "foreignKey": {
+            "foreignKeyColumns": [
+              "liquibase.structure.core.Column#42b9120"
+            ]
+            ,
+            "foreignKeyTable": "liquibase.structure.core.Table#42b9113",
+            "name": "FK_FILM_ON_CATEGORY",
+            "primaryKeyColumns": [
+              "liquibase.structure.core.Column#42b9106"
+            ]
+            ,
+            "primaryKeyTable": "liquibase.structure.core.Table#42b9107",
+            "snapshotId": "42b9121"
+          }
+        },
+        {
+          "foreignKey": {
+            "foreignKeyColumns": [
+              "liquibase.structure.core.Column#42b9103"
+            ]
+            ,
+            "foreignKeyTable": "liquibase.structure.core.Table#42b9102",
+            "name": "fk_catfil_on_category",
+            "primaryKeyColumns": [
+              "liquibase.structure.core.Column#42b9106"
+            ]
+            ,
+            "primaryKeyTable": "liquibase.structure.core.Table#42b9107",
+            "snapshotId": "42b9105"
+          }
+        },
+        {
+          "foreignKey": {
+            "foreignKeyColumns": [
+              "liquibase.structure.core.Column#42b9104"
+            ]
+            ,
+            "foreignKeyTable": "liquibase.structure.core.Table#42b9102",
+            "name": "fk_catfil_on_film",
+            "primaryKeyColumns": [
+              "liquibase.structure.core.Column#42b9112"
+            ]
+            ,
+            "primaryKeyTable": "liquibase.structure.core.Table#42b9113",
+            "snapshotId": "42b9111"
+          }
+        },
+        {
+          "foreignKey": {
+            "foreignKeyColumns": [
+              "liquibase.structure.core.Column#42b9130"
+            ]
+            ,
+            "foreignKeyTable": "liquibase.structure.core.Table#42b9129",
+            "name": "fk_filact_on_actor",
+            "primaryKeyColumns": [
+              "liquibase.structure.core.Column#42b9125"
+            ]
+            ,
+            "primaryKeyTable": "liquibase.structure.core.Table#42b9123",
+            "snapshotId": "42b9133"
+          }
+        },
+        {
+          "foreignKey": {
+            "foreignKeyColumns": [
+              "liquibase.structure.core.Column#42b9131"
+            ]
+            ,
+            "foreignKeyTable": "liquibase.structure.core.Table#42b9129",
+            "name": "fk_filact_on_film",
+            "primaryKeyColumns": [
+              "liquibase.structure.core.Column#42b9112"
+            ]
+            ,
+            "primaryKeyTable": "liquibase.structure.core.Table#42b9113",
+            "snapshotId": "42b9132"
+          }
+        }
+      ]
+      ,
+      "liquibase.structure.core.Index": [
+        {
+          "index": {
+            "columns": [
+              {
+                "column": {
+                  "name": "id"
+                }
+              }
+            ]
+            ,
+            "name": "IX_pk_actor",
+            "snapshotId": "42b9124",
+            "table": "liquibase.structure.core.Table#42b9123",
+            "unique": true
+          }
+        },
+        {
+          "index": {
+            "columns": [
+              {
+                "column": {
+                  "name": "id"
+                }
+              }
+            ]
+            ,
+            "name": "IX_pk_category",
+            "snapshotId": "42b9108",
+            "table": "liquibase.structure.core.Table#42b9107",
+            "unique": true
+          }
+        },
+        {
+          "index": {
+            "columns": [
+              {
+                "column": {
+                  "name": "id"
+                }
+              }
+            ]
+            ,
+            "name": "IX_pk_film",
+            "snapshotId": "42b9114",
+            "table": "liquibase.structure.core.Table#42b9113",
+            "unique": true
+          }
+        }
+      ]
+      ,
+      "liquibase.structure.core.PrimaryKey": [
+        {
+          "primaryKey": {
+            "backingIndex": "liquibase.structure.core.Index#42b9124",
+            "columns": [
+              "liquibase.structure.core.Column#42b9125"
+            ]
+            ,
+            "name": "pk_actor",
+            "snapshotId": "42b9128",
+            "table": "liquibase.structure.core.Table#42b9123"
+          }
+        },
+        {
+          "primaryKey": {
+            "backingIndex": "liquibase.structure.core.Index#42b9108",
+            "columns": [
+              "liquibase.structure.core.Column#42b9106"
+            ]
+            ,
+            "name": "pk_category",
+            "snapshotId": "42b9110",
+            "table": "liquibase.structure.core.Table#42b9107"
+          }
+        },
+        {
+          "primaryKey": {
+            "backingIndex": "liquibase.structure.core.Index#42b9114",
+            "columns": [
+              "liquibase.structure.core.Column#42b9112"
+            ]
+            ,
+            "name": "pk_film",
+            "snapshotId": "42b9122",
+            "table": "liquibase.structure.core.Table#42b9113"
+          }
+        }
+      ]
+      ,
+      "liquibase.structure.core.Schema": [
+        {
+          "schema": {
+            "catalog": "liquibase.structure.core.Catalog#42b9100",
+            "default": true,
+            "name": "PUBLIC",
+            "snapshotId": "42b9101"
+          }
+        }
+      ]
+      ,
+      "liquibase.structure.core.Table": [
+        {
+          "table": {
+            "columns": [
+              "liquibase.structure.core.Column#42b9125",
+              "liquibase.structure.core.Column#42b9126",
+              "liquibase.structure.core.Column#42b9127"
+            ]
+            ,
+            "indexes": [
+              "liquibase.structure.core.Index#42b9124"
+            ]
+            ,
+            "name": "actor",
+            "primaryKey": "liquibase.structure.core.PrimaryKey#42b9128",
+            "schema": "liquibase.structure.core.Schema#42b9101",
+            "snapshotId": "42b9123"
+          }
+        },
+        {
+          "table": {
+            "columns": [
+              "liquibase.structure.core.Column#42b9106",
+              "liquibase.structure.core.Column#42b9109"
+            ]
+            ,
+            "indexes": [
+              "liquibase.structure.core.Index#42b9108"
+            ]
+            ,
+            "name": "category",
+            "primaryKey": "liquibase.structure.core.PrimaryKey#42b9110",
+            "schema": "liquibase.structure.core.Schema#42b9101",
+            "snapshotId": "42b9107"
+          }
+        },
+        {
+          "table": {
+            "columns": [
+              "liquibase.structure.core.Column#42b9103",
+              "liquibase.structure.core.Column#42b9104"
+            ]
+            ,
+            "name": "category_films",
+            "outgoingForeignKeys": [
+              "liquibase.structure.core.ForeignKey#42b9105",
+              "liquibase.structure.core.ForeignKey#42b9111"
+            ]
+            ,
+            "schema": "liquibase.structure.core.Schema#42b9101",
+            "snapshotId": "42b9102"
+          }
+        },
+        {
+          "table": {
+            "columns": [
+              "liquibase.structure.core.Column#42b9112",
+              "liquibase.structure.core.Column#42b9115",
+              "liquibase.structure.core.Column#42b9116",
+              "liquibase.structure.core.Column#42b9117",
+              "liquibase.structure.core.Column#42b9118",
+              "liquibase.structure.core.Column#42b9119",
+              "liquibase.structure.core.Column#42b9120"
+            ]
+            ,
+            "indexes": [
+              "liquibase.structure.core.Index#42b9114"
+            ]
+            ,
+            "name": "film",
+            "outgoingForeignKeys": [
+              "liquibase.structure.core.ForeignKey#42b9121"
+            ]
+            ,
+            "primaryKey": "liquibase.structure.core.PrimaryKey#42b9122",
+            "schema": "liquibase.structure.core.Schema#42b9101",
+            "snapshotId": "42b9113"
+          }
+        },
+        {
+          "table": {
+            "columns": [
+              "liquibase.structure.core.Column#42b9130",
+              "liquibase.structure.core.Column#42b9131"
+            ]
+            ,
+            "name": "film_actor",
+            "outgoingForeignKeys": [
+              "liquibase.structure.core.ForeignKey#42b9132",
+              "liquibase.structure.core.ForeignKey#42b9133"
+            ]
+            ,
+            "schema": "liquibase.structure.core.Schema#42b9101",
+            "snapshotId": "42b9129"
+          }
+        }
+      ]
+      
+    },
+    "snapshotControl": {
+      "snapshotControl": {
+        "includedType": [
+          "liquibase.structure.core.Catalog",
+          "liquibase.structure.core.Column",
+          "liquibase.structure.core.ForeignKey",
+          "liquibase.structure.core.Index",
+          "liquibase.structure.core.PrimaryKey",
+          "liquibase.structure.core.Schema",
+          "liquibase.structure.core.Sequence",
+          "liquibase.structure.core.Table",
+          "liquibase.structure.core.UniqueConstraint",
+          "liquibase.structure.core.View"
+        ]
+        
+      }
+    }
+  }
+}
