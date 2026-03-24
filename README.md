@@ -182,4 +182,4 @@ spring.h2.console.enabled=true
 
 ##  Author
 
-**Zinedin** — Computer Science Student
+**Zin Eddine Naim** — 
