@@ -29,10 +29,21 @@ public class Film {
     @PastOrPresent(message = "release date must be past")
     private Date releaseDate;
 
-    @JsonManagedReference
+    @JsonManagedReference("film-category")
     @ManyToOne
     @NotNull
     private Category category;
+
+    @JsonManagedReference("film-actors")
+    @ManyToMany()
+    @JoinTable(
+            name = "film_actor",
+            joinColumns = @JoinColumn(name = "film_id"),
+            inverseJoinColumns = @JoinColumn(name = "actor_id")
+    )
+    @NotEmpty
+    @Size(min = 1, message = "A film must have at least one artist ")
+    private List<@NotNull Actor> actors;
 
     public List<Actor> getActors() {
         return actors;
@@ -60,16 +71,7 @@ public class Film {
         this.actors = actors;
     }
 
-    @JsonManagedReference
-    @ManyToMany()
-    @JoinTable(
-            name = "film_actor",
-            joinColumns = @JoinColumn(name = "film_id"),
-            inverseJoinColumns = @JoinColumn(name = "actor_id")
-    )
-    @NotEmpty
-    @Size(min = 1, message = "A film must have at least one artist ")
-    private List<@NotNull Actor> actors;
+
 
     public String getDescription() {
         return description;

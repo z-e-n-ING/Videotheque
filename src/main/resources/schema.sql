@@ -96,32 +96,3 @@ CREATE TABLE IF NOT EXISTS film_actor
     id
 )
     );
-
-CREATE TABLE IF NOT EXISTS category_films
-(
-    category_id
-    BIGINT
-    NOT
-    NULL,
-    films_id
-    BIGINT
-    NOT
-    NULL,
-    CONSTRAINT
-    fk_catfil_on_category
-    FOREIGN
-    KEY
-(
-    category_id
-) REFERENCES category
-(
-    id
-),
-    CONSTRAINT fk_catfil_on_film FOREIGN KEY
-(
-    films_id
-) REFERENCES film
-(
-    id
-)
-    );

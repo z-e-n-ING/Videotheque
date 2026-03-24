@@ -15,7 +15,7 @@ public class Actor {
 
     private String name, bio;
 
-    @JsonBackReference
+    @JsonBackReference("film-actors")
     @ManyToMany(mappedBy = "actors")
     private List<Film> films;
 

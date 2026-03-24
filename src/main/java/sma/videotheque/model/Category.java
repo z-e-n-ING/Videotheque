@@ -15,8 +15,8 @@ public class Category {
 
     private String name;
 
-    @JsonBackReference
-    @OneToMany(fetch = FetchType.EAGER)
+    @JsonBackReference("film-category")
+    @OneToMany(mappedBy = "category",fetch = FetchType.EAGER)
     private List<Film> films;
 
 
