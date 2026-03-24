@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import sma.videotheque.model.Category;
 
+import sma.videotheque.model.Film;
 import sma.videotheque.service.CategoryService;
 
 import java.util.List;
@@ -35,6 +36,15 @@ public class CategoryController {
         Optional<Category> categories = service.findById(id);
         if (categories.isPresent()) {
             return ResponseEntity.ok().body(categories.get());
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @GetMapping("/categories/{id}/films")
+    ResponseEntity <List<Film>> getFilmsByCategorieId(@PathVariable(value = "id") int id) {
+        Optional<Category> categories = service.findById(id);
+        if (categories.isPresent()) {
+            return ResponseEntity.ok().body(categories.get().getFilms());
         }
         return ResponseEntity.notFound().build();
     }

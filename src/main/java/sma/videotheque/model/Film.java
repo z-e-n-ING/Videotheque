@@ -74,24 +74,19 @@ public class Film {
     }
 
     @JsonManagedReference
-    @ManyToMany()
-    @JoinTable(
-            name = "film_categorie",
-            joinColumns = @JoinColumn(name = "film_id"),
-            inverseJoinColumns = @JoinColumn(name = "categorie_id")
-    )
-    private List<Category> categories ;
+    @ManyToOne()
+    private Category categorie ;
 
     public String getDescription() {
         return description;
     }
 
-    public List<Category> getCategories() {
-        return categories;
+    public Category getCategories() {
+        return categorie;
     }
 
-    public void setCategories(List<Category> categories) {
-        this.categories = categories;
+    public void setCategories(Category categorie) {
+        this.categorie = categorie;
     }
 
     public String getTitle() {

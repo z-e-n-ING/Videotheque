@@ -14,7 +14,7 @@ public class Category {
 
     private String name;
 
-    @ManyToMany()
+    @OneToMany()
     private List<Film> films;
 
 
