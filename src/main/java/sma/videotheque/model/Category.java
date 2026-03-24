@@ -1,5 +1,6 @@
 package sma.videotheque.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -14,7 +15,8 @@ public class Category {
 
     private String name;
 
-    @OneToMany()
+    @JsonBackReference
+    @OneToMany(fetch = FetchType.EAGER)
     private List<Film> films;
 
 

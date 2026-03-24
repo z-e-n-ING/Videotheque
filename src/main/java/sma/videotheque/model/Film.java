@@ -22,13 +22,14 @@ public class Film {
     private String title;
 
     private String description;
-    @Column(name="release_year") //year is an SQL keyword
+    @Column(name = "release_year") //year is an SQL keyword
     private int year;
     private int duration;
 
     @PastOrPresent(message = "release date must be past")
     private Date releaseDate;
 
+    @JsonManagedReference
     @ManyToOne
     @NotNull
     private Category category;
@@ -58,6 +59,7 @@ public class Film {
     public void setActors(List<Actor> actors) {
         this.actors = actors;
     }
+
     @JsonManagedReference
     @ManyToMany()
     @JoinTable(
@@ -69,25 +71,10 @@ public class Film {
     @Size(min = 1, message = "A film must have at least one artist ")
     private List<@NotNull Actor> actors;
 
-    public String getTitre() {
-        return title;
-    }
-
-    @JsonManagedReference
-    @ManyToOne()
-    private Category categorie ;
-
     public String getDescription() {
         return description;
     }
 
-    public Category getCategories() {
-        return categorie;
-    }
-
-    public void setCategories(Category categorie) {
-        this.categorie = categorie;
-    }
 
     public String getTitle() {
         return title;
@@ -108,7 +95,6 @@ public class Film {
     public Date getReleaseDate() {
         return releaseDate;
     }
-
 
 
     public void setDescription(String description) {
