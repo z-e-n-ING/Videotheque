@@ -1,11 +1,14 @@
 package sma.videotheque.model;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
 
 import java.util.List;
 
 
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 @Entity
 public class Category {
 
@@ -15,7 +18,6 @@ public class Category {
 
     private String name;
 
-    @JsonBackReference("film-category")
     @OneToMany(mappedBy = "category",fetch = FetchType.EAGER)
     private List<Film> films;
 

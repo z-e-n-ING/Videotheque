@@ -1,6 +1,7 @@
 package sma.videotheque.model;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
 
 import jakarta.validation.constraints.*;
@@ -9,8 +10,8 @@ import jakarta.validation.constraints.*;
 import java.util.Date;
 import java.util.List;
 
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 @Entity
-
 public class Film {
 
     @Id
@@ -29,12 +30,12 @@ public class Film {
     @PastOrPresent(message = "release date must be past")
     private Date releaseDate;
 
-    @JsonManagedReference("film-category")
+
     @ManyToOne
     @NotNull
     private Category category;
 
-    @JsonManagedReference("film-actors")
+
     @ManyToMany()
     @JoinTable(
             name = "film_actor",

@@ -3,14 +3,14 @@ package sma.videotheque.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-import static org.mockito.ArgumentMatchers.isA;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -49,7 +49,7 @@ public class FilmControllerTest {
 
         mockMvc.perform(get("/films/1"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.titre").value("stage : sans espoire"))
+                .andExpect(jsonPath("$.title").value("stage : sans espoire"))
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.description").value("je veut un stage SVP"))
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON));
@@ -90,13 +90,16 @@ public class FilmControllerTest {
         ObjectMapper mapper = new ObjectMapper();
         String json = mapper.writeValueAsString(film);
 
+        when(service.findById(1)).thenReturn(Optional.of(film));
+        when(service.updateFilm(eq(1), any(Film.class))).thenReturn(film);
 
-
-        mockMvc.perform(put("/films/1").contentType(MediaType.APPLICATION_JSON).content(json))
+        mockMvc.perform(put("/films/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
                 .andExpect(status().isOk())
-        .andExpect(jsonPath("$.id").value(1));
-
+                .andExpect(jsonPath("$.id").value(1));
     }
+
 
 
 }
