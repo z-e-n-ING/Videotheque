@@ -48,6 +48,19 @@ public class CategoryController {
         }
         return ResponseEntity.notFound().build();
     }
+    @GetMapping("/categories/{name}/films")
+    ResponseEntity <List<Film>> getFilmsByCategorieId(@PathVariable(value = "name")  String name) {
+        Optional<List<Category>> categories = service.findByName(name);
+
+        if (categories.isPresent() && categories.get().size() == 1) {
+            Category category = categories.get().get(0);
+            return ResponseEntity.ok().body(category.getFilms());
+        } else if (categories.get().size() >1) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.notFound().build();
+    }
+
 
     @PutMapping("/categories/{id}")
     ResponseEntity<Category> updateCategory(@PathVariable(value = "id") int id, @RequestBody Category category) {
