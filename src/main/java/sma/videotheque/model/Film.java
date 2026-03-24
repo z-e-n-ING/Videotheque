@@ -1,5 +1,6 @@
 package sma.videotheque.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 import jakarta.validation.constraints.*;
@@ -17,6 +18,7 @@ public class Film {
     private Long id;
 
     @NotBlank(message = "Title cannot be Blank")
+    @Column(name = "titre")
     private String title;
 
     private String description;
@@ -56,9 +58,9 @@ public class Film {
     public void setActors(List<Actor> actors) {
         this.actors = actors;
     }
+    @JsonManagedReference
     @ManyToMany()
     @JoinTable(
-            //add foreign  key and private key pair ( must be unique )
             name = "film_actor",
             joinColumns = @JoinColumn(name = "film_id"),
             inverseJoinColumns = @JoinColumn(name = "actor_id")
@@ -71,8 +73,33 @@ public class Film {
         return title;
     }
 
+    @JsonManagedReference
+    @ManyToMany()
+    @JoinTable(
+            name = "film_categorie",
+            joinColumns = @JoinColumn(name = "film_id"),
+            inverseJoinColumns = @JoinColumn(name = "categorie_id")
+    )
+    private List<Category> categories ;
+
     public String getDescription() {
         return description;
+    }
+
+    public List<Category> getCategories() {
+        return categories;
+    }
+
+    public void setCategories(List<Category> categories) {
+        this.categories = categories;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public int getYear() {
@@ -87,9 +114,7 @@ public class Film {
         return releaseDate;
     }
 
-    public void setTitre(String title) {
-        this.title = title;
-    }
+
 
     public void setDescription(String description) {
         this.description = description;

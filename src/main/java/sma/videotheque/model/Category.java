@@ -17,6 +17,7 @@ public class Category {
     @ManyToMany()
     private List<Film> films;
 
+
     public String getName() {
         return name;
     }
